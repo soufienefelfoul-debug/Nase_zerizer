@@ -81,6 +81,8 @@
       ].filter(Boolean);
       currentMessage=lines.join('\n');
       messageEl.textContent=currentMessage;
+      const phoneForCall=v('phone').replace(/[^0-9+]/g,'');
+      document.getElementById('callBtn').href='tel:'+phoneForCall;
       result.classList.add('show');
       result.scrollIntoView({behavior:'smooth',block:'nearest'});
     });
