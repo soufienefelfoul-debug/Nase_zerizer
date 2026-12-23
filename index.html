@@ -1,99 +1,68 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#a71930">
-  <meta name="description" content="ناس زريزر - منصة بسيطة لنداءات التبرع بالدم والتواصل المباشر بين طالب الدم والمتبرع.">
-  <link rel="manifest" href="/manifest.webmanifest">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <title>ناس زريزر | التبرع بالدم</title>
-  <style>
-    :root{--red:#a71930;--red2:#7e1024;--ink:#20232b;--muted:#687080;--bg:#f5f6f8;--line:#e5e7eb;--white:#fff;--green:#16845b}
-    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.7}
-    .top{background:linear-gradient(135deg,var(--red2),var(--red));color:white;padding:34px 18px 58px;text-align:center}
-    .brand{font-size:14px;letter-spacing:.4px;opacity:.9}.top h1{font-size:clamp(28px,5vw,42px);margin:8px 0}.top p{max-width:650px;margin:0 auto;color:#ffe9ed}
-    main{width:min(920px,calc(100% - 28px));margin:-30px auto 48px;position:relative}
-    .panel{background:white;border:1px solid var(--line);border-radius:18px;padding:clamp(18px,4vw,32px);box-shadow:0 12px 35px #20232b12}
-    .intro{display:flex;gap:14px;align-items:center;margin-bottom:22px}.drop{width:52px;height:52px;border-radius:16px;background:#fff0f2;color:var(--red);display:grid;place-items:center;font-size:28px;flex:none}
-    h2{font-size:23px;margin:0 0 4px}.sub{color:var(--muted);font-size:14px;margin:0}
-    .notice{background:#fff7e8;border:1px solid #f5dfb6;color:#75521c;border-radius:12px;padding:12px 14px;font-size:13px;margin:18px 0}
-    form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.field{display:flex;flex-direction:column;gap:6px}.full{grid-column:1/-1}label{font-size:14px;font-weight:650}input,select,textarea{font:inherit;width:100%;border:1px solid #d8dce3;border-radius:10px;padding:11px 12px;background:#fff;color:var(--ink);outline:none}input:focus,select:focus,textarea:focus{border-color:var(--red);box-shadow:0 0 0 3px #a7193015}textarea{min-height:88px;resize:vertical}.hint{font-size:12px;color:var(--muted)}
-    button{font:inherit;border:0;border-radius:11px;padding:12px 18px;cursor:pointer;font-weight:700}.primary{background:var(--red);color:white}.primary:hover{background:var(--red2)}.secondary{background:#f0f1f4;color:var(--ink)}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}.result{display:none;margin-top:22px;border:1px solid #b9e3d2;background:#f1fbf6;border-radius:14px;padding:18px}.result.show{display:block}.result h3{margin:0 0 8px;color:#116544}.result p{margin:6px 0;white-space:pre-wrap}.result .actions{margin-top:14px}
-    .consent{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--muted);background:#f8f9fb;border:1px solid var(--line);border-radius:10px;padding:12px}.consent input{width:18px;min-width:18px;margin-top:4px;accent-color:var(--red)}\n    .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}.step{background:#fafafa;border:1px solid var(--line);border-radius:12px;padding:14px;font-size:13px}.step b{display:block;color:var(--red);font-size:15px;margin-bottom:4px}
-    footer{text-align:center;color:var(--muted);font-size:12px;padding:0 15px 28px}
-    @media(max-width:620px){form{grid-template-columns:1fr}.full{grid-column:auto}.steps{grid-template-columns:1fr}.top{padding-bottom:52px}.actions button{flex:1}}
-  </style>
-</head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#a71930"><meta name="description" content="ناس زريزر - منصة للتبرع بالدم وربط المتبرعين بطالبي الدم.">
+<link rel="manifest" href="/manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes">
+<title>ناس زريزر | التبرع بالدم</title>
+<style>
+:root{--red:#a71930;--dark:#7e1024;--ink:#20232b;--muted:#687080;--bg:#f5f6f8;--line:#e5e7eb}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,Tahoma,Arial,sans-serif;line-height:1.65}
+header{background:linear-gradient(135deg,var(--dark),var(--red));color:#fff;padding:30px 16px 52px;text-align:center}h1{margin:5px 0;font-size:clamp(28px,5vw,40px)}header p{margin:0;color:#ffe9ed}
+main{width:min(960px,calc(100% - 24px));margin:-25px auto 40px;position:relative}.panel{background:#fff;border:1px solid var(--line);border-radius:17px;padding:clamp(16px,3vw,28px);margin-bottom:16px;box-shadow:0 10px 30px #20232b0c}
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}button{font:inherit;border:0;border-radius:10px;padding:11px 14px;cursor:pointer;font-weight:700}.tab{background:#f0f1f4;color:var(--ink)}.tab.active,.primary{background:var(--red);color:white}.secondary{background:#f0f1f4;color:var(--ink)}
+h2{font-size:21px;margin:0 0 4px}.sub,.hint{color:var(--muted);font-size:13px;margin:0 0 16px}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.field{display:flex;flex-direction:column;gap:5px}.full{grid-column:1/-1}label{font-weight:650;font-size:14px}
+input,select,textarea{font:inherit;width:100%;border:1px solid #d8dce3;border-radius:10px;padding:10px 11px;background:#fff;color:var(--ink)}input:focus,select:focus{outline:2px solid #a7193025;border-color:var(--red)}
+.check{display:flex;gap:9px;align-items:flex-start;background:#f8f9fb;padding:11px;border:1px solid var(--line);border-radius:10px;font-size:13px}.check input{width:auto;margin-top:5px}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:8px}.notice{background:#fff7e8;border:1px solid #f5dfb6;color:#75521c;border-radius:11px;padding:10px 12px;font-size:13px;margin:12px 0}
+.hidden{display:none!important}.filters{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.list{display:grid;gap:10px}.donor{border:1px solid var(--line);border-radius:12px;padding:13px;display:flex;justify-content:space-between;gap:12px;align-items:center}.donor strong{display:block}.pill{display:inline-block;background:#fff0f2;color:var(--red);padding:2px 9px;border-radius:30px;font-size:12px;font-weight:700}.available{color:#16845b;font-size:12px}.empty{padding:20px;text-align:center;color:var(--muted);background:#fafafa;border-radius:12px}
+.result{white-space:pre-wrap;background:#f1fbf6;border:1px solid #b9e3d2;border-radius:12px;padding:14px;margin-top:14px}.small{font-size:12px;color:var(--muted)}footer{text-align:center;color:var(--muted);font-size:12px;padding:0 14px 25px}
+@media(max-width:600px){form,.filters{grid-template-columns:1fr}.full{grid-column:auto}.donor{align-items:flex-start;flex-direction:column}.donor .actions{width:100%}.donor button{flex:1}}
+</style></head>
 <body>
-  <header class="top">
-    <div class="brand">مبادرة تضامنية لأبناء المنطقة</div>
-    <h1>ناس زريزر ❤️</h1>
-    <p>قطرة دم قد تنقذ حياة. أنشئ نداء التبرع وشاركه، ليتواصل معك المتبرع مباشرة دون وسيط.</p>
-  </header>
-  <main>
-    <section class="panel">
-      <div class="intro"><div class="drop">🩸</div><div><h2>إنشاء نداء للتبرع بالدم</h2><p class="sub">املأ المعلومات الضرورية، ثم شارك النداء عبر واتساب.</p></div></div>
-      <div class="notice">تنبيه: هذا الإصدار لا يخزن البيانات ولا يحتوي على قاعدة بيانات. لا تُدخل معلومات طبية حساسة؛ يكفي تحديد فصيلة الدم ومكان التبرع ورقم اتصال للتنسيق.</div>
-      <form id="requestForm">
-        <div class="field"><label for="blood">فصيلة الدم المطلوبة *</label><select id="blood" required><option value="">اختر الفصيلة</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select></div>
-        <div class="field"><label for="urgency">درجة الاستعجال *</label><select id="urgency" required><option value="">اختر</option><option>عاجل جداً</option><option>عاجل</option><option>عادي</option></select></div>
-        <div class="field"><label for="city">البلدية / المنطقة *</label><input id="city" required placeholder="مثال: زريزر - الحماوية"></div>
-        <div class="field"><label for="place">المستشفى أو مكان التبرع *</label><input id="place" required placeholder="اسم المؤسسة ومكانها"></div>
-        <div class="field"><label for="contactName">اسم الشخص للتواصل</label><input id="contactName" placeholder="الاسم (اختياري)"></div>
-        <div class="field"><label for="phone">رقم هاتف للتواصل *</label><input id="phone" required inputmode="tel" placeholder="05 أو 06 أو 07xxxxxxxx" pattern="[0-9 +()-]{9,18}"><span class="hint">سيظهر الرقم في النداء حتى يتصل بك المتبرع مباشرة.</span></div>
-        <div class="field full"><label for="details">معلومات إضافية</label><textarea id="details" placeholder="موعد التبرع أو تفاصيل ضرورية مختصرة (اختياري)"></textarea></div>
-        <div class="field full"><label class="consent"><input id="publicConsent" type="checkbox" required><span>أوافق على إظهار رقم الهاتف الذي أدخلته داخل نداء التبرع حتى يتمكن المتبرعون من التواصل معي مباشرة، وأفهم أن بإمكاني عدم نشر النداء إذا لم أرغب في ذلك.</span></label></div>\n        <div class="field full actions"><button class="primary" type="submit">إنشاء النداء</button><button class="secondary" type="reset">مسح الحقول</button></div>
-      </form>
-      <div id="result" class="result" aria-live="polite">
-        <h3>تم تجهيز نداء التبرع</h3><p id="message"></p>
-        <div class="actions"><button class="primary" id="shareBtn" type="button">مشاركة عبر واتساب</button><a class="secondary" id="callBtn" href="#" style="display:inline-flex;align-items:center;text-decoration:none;padding:12px 18px;border-radius:11px;font-weight:700">اتصال بصاحب الطلب</a><button class="secondary" id="copyBtn" type="button">نسخ النداء</button></div>
-      </div>
-      <div class="steps">
-        <div class="step"><b>1. اكتب النداء</b>أدخل فصيلة الدم ومكان التبرع ورقم التواصل.</div>
-        <div class="step"><b>2. شاركه</b>انشره في مجموعاتك أو أرسله للأشخاص المعنيين.</div>
-        <div class="step"><b>3. تواصل مباشر</b>يتصل المتبرع بصاحب الطلب دون تدخل إدارة التطبيق.</div>
-      </div>
-    </section>
-  </main>
-  <footer>ناس زريزر — مبادرة للتضامن والتكافل. عند الحالات الطبية الطارئة، تواصل فوراً مع المؤسسة الصحية أو مصالح الاستعجالات.</footer>
-  <script>
-    const form=document.getElementById('requestForm');
-    const result=document.getElementById('result');
-    const messageEl=document.getElementById('message');
-    let currentMessage='';
-    form.addEventListener('submit',function(e){
-      e.preventDefault();
-      if(!form.reportValidity()) return;
-      const v=id=>document.getElementById(id).value.trim();
-      const lines=[
-        '🩸 نداء للتبرع بالدم — ناس زريزر',
-        'فصيلة الدم المطلوبة: '+v('blood'),
-        'درجة الاستعجال: '+v('urgency'),
-        'المنطقة: '+v('city'),
-        'مكان التبرع: '+v('place'),
-        v('contactName')?'اسم التواصل: '+v('contactName)':null,
-        'للتواصل المباشر: '+v('phone'),
-        v('details')?'معلومات إضافية: '+v('details'):null,
-        '',
-        'يرجى مشاركة النداء مع من يستطيع المساعدة. بارك الله فيكم.'
-      ].filter(Boolean);
-      currentMessage=lines.join('\n');
-      messageEl.textContent=currentMessage;
-      const phoneForCall=v('phone').replace(/[^0-9+]/g,'');
-      document.getElementById('callBtn').href='tel:'+phoneForCall;
-      result.classList.add('show');
-      result.scrollIntoView({behavior:'smooth',block:'nearest'});
-    });
-    document.getElementById('shareBtn').addEventListener('click',()=>{if(currentMessage)window.open('https://wa.me/?text='+encodeURIComponent(currentMessage),'_blank','noopener');});
-    document.getElementById('copyBtn').addEventListener('click',async()=>{
-      if(!currentMessage)return;
-      try{await navigator.clipboard.writeText(currentMessage);document.getElementById('copyBtn').textContent='تم النسخ ✓';}
-      catch(e){const t=document.createElement('textarea');t.value=currentMessage;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();document.getElementById('copyBtn').textContent='تم النسخ ✓';}
-    });
-    form.addEventListener('reset',()=>{result.classList.remove('show');currentMessage='';document.getElementById('callBtn').href='#';document.getElementById('copyBtn').textContent='نسخ النداء';});
-    if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
-  </script>
-</body>
-</html>
+<header><div>مبادرة تضامنية لأبناء المنطقة</div><h1>ناس زريزر ❤️</h1><p>قطرة دم قد تنقذ حياة — تواصل مباشر بين طالب الدم والمتبرع.</p></header>
+<main><nav aria-label="الأقسام">
+<button class="tab active" data-tab="register">تسجيل متبرع</button><button class="tab" data-tab="directory">قائمة المتبرعين</button><button class="tab" data-tab="request">نداء تبرع</button>
+</nav>
+<section id="register" class="panel"><h2>🩸 التسجيل في قائمة المتبرعين</h2><p class="sub">سجّل بياناتك لتسهيل التواصل معك عند الحاجة.</p>
+<div class="notice">رقم هاتفك لا يظهر في القائمة العامة. لا يُعرض إلا عند الضغط على زر التواصل. سجّل فقط إذا كنت موافقاً على تلقي اتصالات تخص التبرع.</div>
+<form id="donorForm">
+<div class="field"><label for="dname">الاسم واللقب *</label><input id="dname" required minlength="2" maxlength="80" autocomplete="name"></div>
+<div class="field"><label for="dphone">رقم الهاتف *</label><input id="dphone" required inputmode="tel" maxlength="18" pattern="[0-9 +()\\-]{9,18}" placeholder="05 / 06 / 07"></div>
+<div class="field"><label for="dblood">فصيلة الدم *</label><select id="dblood" required><option value="">اختر الفصيلة</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select></div>
+<div class="field"><label for="dcity">البلدية / القرية *</label><input id="dcity" required minlength="2" maxlength="80" placeholder="مثال: زريزر - الحماوية"></div>
+<div class="field full"><label class="check"><input id="davail" type="checkbox"><span>أنا متاح حالياً لاستقبال طلبات التبرع.</span></label></div>
+<div class="field full"><label class="check"><input id="dconsent" type="checkbox" required><span>أوافق على حفظ بياناتي في قاعدة بيانات التطبيق، وإظهار اسمي وفصيلة دمي ومنطقتي، وإتاحة رقم هاتفي لمن يضغط على التواصل. أفهم أنني أستطيع إلغاء تسجيلي باستعمال رمز الإدارة الذي سأحصل عليه.</span></label></div>
+<div class="field full actions"><button class="primary" type="submit">حفظ بياناتي</button></div></form><div id="registerResult" class="result hidden" aria-live="polite"></div>
+</section>
+<section id="directory" class="panel hidden"><h2>👥 قائمة المتبرعين</h2><p class="sub">ابحث حسب فصيلة الدم أو البلدية. لا تعرض القائمة أرقام الهواتف تلقائياً.</p>
+<div class="filters"><div class="field"><label for="filterBlood">فصيلة الدم</label><select id="filterBlood"><option value="">كل الفصائل</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select></div><div class="field"><label for="filterCity">البلدية / القرية</label><input id="filterCity" placeholder="اكتب اسم المنطقة"></div></div>
+<div class="actions"><button id="searchBtn" class="primary">بحث</button><button id="refreshBtn" class="secondary">تحديث القائمة</button></div><div id="donorList" class="list" style="margin-top:14px"><div class="empty">اضغط «تحديث القائمة» لعرض المتبرعين.</div></div>
+</section>
+<section id="request" class="panel hidden"><h2>📣 إنشاء نداء للتبرع بالدم</h2><p class="sub">املأ المعلومات الضرورية ثم شارك النداء.</p>
+<form id="requestForm">
+<div class="field"><label for="blood">فصيلة الدم المطلوبة *</label><select id="blood" required><option value="">اختر الفصيلة</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select></div>
+<div class="field"><label for="urgency">درجة الاستعجال *</label><select id="urgency" required><option value="">اختر</option><option>عاجل جداً</option><option>عاجل</option><option>عادي</option></select></div>
+<div class="field"><label for="city">البلدية / المنطقة *</label><input id="city" required></div>
+<div class="field"><label for="place">المستشفى أو مكان التبرع *</label><input id="place" required></div>
+<div class="field"><label for="contactName">اسم الشخص للتواصل</label><input id="contactName"></div>
+<div class="field"><label for="phone">رقم هاتف للتواصل *</label><input id="phone" required inputmode="tel" pattern="[0-9 +()\\-]{9,18}"></div>
+<div class="field full"><label for="details">معلومات إضافية</label><input id="details"></div>
+<div class="field full"><label class="check"><input id="publicConsent" type="checkbox" required><span>أوافق على إظهار رقم الهاتف داخل النداء الذي أشاركه.</span></label></div>
+<div class="field full actions"><button class="primary" type="submit">إنشاء النداء</button><button class="secondary" type="reset">مسح الحقول</button></div></form>
+<div id="requestResult" class="result hidden"><p id="message"></p><div class="actions"><button id="shareBtn" class="primary" type="button">مشاركة عبر واتساب</button><a id="callBtn" class="secondary" href="#" style="padding:10px 14px;border-radius:10px;text-decoration:none">اتصال بصاحب الطلب</a><button id="copyBtn" class="secondary" type="button">نسخ النداء</button></div></div>
+</section>
+</main><footer>ناس زريزر — مبادرة للتضامن والتكافل. إجراءات التبرع والتحقق من الأهلية والتوافق تتم حصراً عبر الطاقم الصحي المختص.</footer>
+<script>
+const $=id=>document.getElementById(id);
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));["register","directory","request"].forEach(id=>$(id).classList.toggle("hidden",id!==b.dataset.tab));if(b.dataset.tab==="directory")loadDonors();}));
+async function api(path,options={}){const r=await fetch("/api"+path,{...options,headers:{"content-type":"application/json",...(options.headers||{})}});const data=await r.json().catch(()=>({error:"استجابة غير مفهومة"}));if(!r.ok)throw new Error(data.error||"حدث خطأ");return data;}
+$("donorForm").addEventListener("submit",async e=>{e.preventDefault();if(!e.currentTarget.reportValidity())return;const button=e.currentTarget.querySelector("button[type=submit]");button.disabled=true;try{const data=await api("/donors",{method:"POST",body:JSON.stringify({name:$("dname").value,phone:$("dphone").value,blood:$("dblood").value,city:$("dcity").value,available:$("davail").checked,consent:$("dconsent").checked})});$("registerResult").classList.remove("hidden");$("registerResult").textContent="تم حفظ تسجيلك بنجاح. احتفظ برمز الإدارة التالي لإلغاء التسجيل لاحقاً؛ لن نتمكن من استعادته إذا فقدته: "+data.management_token;$("donorForm").reset();}catch(err){alert(err.message);}finally{button.disabled=false;}});
+async function loadDonors(){const list=$("donorList");list.innerHTML='<div class="empty">جارٍ تحميل القائمة…</div>';try{const p=new URLSearchParams();if($("filterBlood").value)p.set("blood",$("filterBlood").value);if($("filterCity").value.trim())p.set("city",$("filterCity").value.trim());const data=await api("/donors?"+p.toString());list.innerHTML="";if(!data.donors.length){list.innerHTML='<div class="empty">لا توجد نتائج مطابقة حالياً.</div>';return;}for(const d of data.donors){const card=document.createElement("article");card.className="donor";const info=document.createElement("div");const name=document.createElement("strong");name.textContent=d.name;const meta=document.createElement("div");meta.innerHTML='<span class="pill"></span> <span></span>';meta.querySelector(".pill").textContent=d.blood;meta.lastElementChild.textContent=d.city;const status=document.createElement("div");status.className=d.available?"available":"small";status.textContent=d.available?"متاح حالياً":"مسجل كمتبرع";info.append(name,meta,status);const actions=document.createElement("div");actions.className="actions";const contact=document.createElement("button");contact.className="primary";contact.textContent="إظهار رقم التواصل";contact.addEventListener("click",async()=>{if(!confirm("هل تريد إظهار رقم هاتف هذا المتبرع؟ استخدمه للتواصل بشأن التبرع فقط."))return;contact.disabled=true;try{const result=await api("/donors/"+d.id+"/contact",{method:"POST",body:"{}"});contact.textContent=result.phone;contact.onclick=null;}catch(err){alert(err.message);contact.disabled=false;}});actions.append(contact);card.append(info,actions);list.append(card);}}catch(err){list.innerHTML='<div class="empty"></div>';list.firstChild.textContent=err.message;}}
+$("searchBtn").addEventListener("click",loadDonors);$("refreshBtn").addEventListener("click",loadDonors);
+let currentMessage="";$("requestForm").addEventListener("submit",e=>{e.preventDefault();if(!e.currentTarget.reportValidity())return;const v=id=>$(id).value.trim();currentMessage=["🩸 نداء للتبرع بالدم — ناس زريزر","فصيلة الدم المطلوبة: "+v("blood"),"درجة الاستعجال: "+v("urgency"),"المنطقة: "+v("city"),"مكان التبرع: "+v("place"),v("contactName")?"اسم التواصل: "+v("contactName)":null,"للتواصل المباشر: "+v("phone"),v("details")?"معلومات إضافية: "+v("details"):null,"","يرجى مشاركة النداء. بارك الله فيكم."].filter(Boolean).join("\n");$("message").textContent=currentMessage;$("callBtn").href="tel:"+v("phone").replace(/[^0-9+]/g,"");$("requestResult").classList.remove("hidden");});
+$("shareBtn").addEventListener("click",()=>{if(currentMessage)window.open("https://wa.me/?text="+encodeURIComponent(currentMessage),"_blank","noopener");});
+$("copyBtn").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(currentMessage);$("copyBtn").textContent="تم النسخ ✓";}catch{alert("تعذر النسخ؛ يمكنك تحديد نص النداء ونسخه.");}});
+if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));
+</script></body></html>
