@@ -1,4 +1,4 @@
-const CACHE = "nase-zerizer-v4";
+const CACHE = "nase-zerizer-v5";
 const APP_SHELL = ["/", "/index.html", "/manifest.webmanifest", "/icon.svg"];
 
 self.addEventListener("install", event => {
