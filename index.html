@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#a71930">
   <meta name="description" content="ناس زريزر - منصة بسيطة لنداءات التبرع بالدم والتواصل المباشر بين طالب الدم والمتبرع.">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <title>ناس زريزر | التبرع بالدم</title>
   <style>
     :root{--red:#a71930;--red2:#7e1024;--ink:#20232b;--muted:#687080;--bg:#f5f6f8;--line:#e5e7eb;--white:#fff;--green:#16845b}
@@ -88,6 +91,7 @@
       catch(e){const t=document.createElement('textarea');t.value=currentMessage;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();document.getElementById('copyBtn').textContent='تم النسخ ✓';}
     });
     form.addEventListener('reset',()=>{result.classList.remove('show');currentMessage='';});
+    if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
   </script>
 </body>
 </html>
