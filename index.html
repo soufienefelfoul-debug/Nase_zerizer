@@ -21,7 +21,7 @@
     .notice{background:#fff7e8;border:1px solid #f5dfb6;color:#75521c;border-radius:12px;padding:12px 14px;font-size:13px;margin:18px 0}
     form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.field{display:flex;flex-direction:column;gap:6px}.full{grid-column:1/-1}label{font-size:14px;font-weight:650}input,select,textarea{font:inherit;width:100%;border:1px solid #d8dce3;border-radius:10px;padding:11px 12px;background:#fff;color:var(--ink);outline:none}input:focus,select:focus,textarea:focus{border-color:var(--red);box-shadow:0 0 0 3px #a7193015}textarea{min-height:88px;resize:vertical}.hint{font-size:12px;color:var(--muted)}
     button{font:inherit;border:0;border-radius:11px;padding:12px 18px;cursor:pointer;font-weight:700}.primary{background:var(--red);color:white}.primary:hover{background:var(--red2)}.secondary{background:#f0f1f4;color:var(--ink)}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}.result{display:none;margin-top:22px;border:1px solid #b9e3d2;background:#f1fbf6;border-radius:14px;padding:18px}.result.show{display:block}.result h3{margin:0 0 8px;color:#116544}.result p{margin:6px 0;white-space:pre-wrap}.result .actions{margin-top:14px}
-    .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}.step{background:#fafafa;border:1px solid var(--line);border-radius:12px;padding:14px;font-size:13px}.step b{display:block;color:var(--red);font-size:15px;margin-bottom:4px}
+    .consent{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--muted);background:#f8f9fb;border:1px solid var(--line);border-radius:10px;padding:12px}.consent input{width:18px;min-width:18px;margin-top:4px;accent-color:var(--red)}\n    .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}.step{background:#fafafa;border:1px solid var(--line);border-radius:12px;padding:14px;font-size:13px}.step b{display:block;color:var(--red);font-size:15px;margin-bottom:4px}
     footer{text-align:center;color:var(--muted);font-size:12px;padding:0 15px 28px}
     @media(max-width:620px){form{grid-template-columns:1fr}.full{grid-column:auto}.steps{grid-template-columns:1fr}.top{padding-bottom:52px}.actions button{flex:1}}
   </style>
@@ -44,11 +44,11 @@
         <div class="field"><label for="contactName">اسم الشخص للتواصل</label><input id="contactName" placeholder="الاسم (اختياري)"></div>
         <div class="field"><label for="phone">رقم هاتف للتواصل *</label><input id="phone" required inputmode="tel" placeholder="05 أو 06 أو 07xxxxxxxx" pattern="[0-9 +()-]{9,18}"><span class="hint">سيظهر الرقم في النداء حتى يتصل بك المتبرع مباشرة.</span></div>
         <div class="field full"><label for="details">معلومات إضافية</label><textarea id="details" placeholder="موعد التبرع أو تفاصيل ضرورية مختصرة (اختياري)"></textarea></div>
-        <div class="field full actions"><button class="primary" type="submit">إنشاء النداء ومشاركته</button><button class="secondary" type="reset">مسح الحقول</button></div>
+        <div class="field full"><label class="consent"><input id="publicConsent" type="checkbox" required><span>أوافق على إظهار رقم الهاتف الذي أدخلته داخل نداء التبرع حتى يتمكن المتبرعون من التواصل معي مباشرة، وأفهم أن بإمكاني عدم نشر النداء إذا لم أرغب في ذلك.</span></label></div>\n        <div class="field full actions"><button class="primary" type="submit">إنشاء النداء</button><button class="secondary" type="reset">مسح الحقول</button></div>
       </form>
       <div id="result" class="result" aria-live="polite">
         <h3>تم تجهيز نداء التبرع</h3><p id="message"></p>
-        <div class="actions"><button class="primary" id="shareBtn" type="button">مشاركة عبر واتساب</button><button class="secondary" id="copyBtn" type="button">نسخ النداء</button></div>
+        <div class="actions"><button class="primary" id="shareBtn" type="button">مشاركة عبر واتساب</button><a class="secondary" id="callBtn" href="#" style="display:inline-flex;align-items:center;text-decoration:none;padding:12px 18px;border-radius:11px;font-weight:700">اتصال بصاحب الطلب</a><button class="secondary" id="copyBtn" type="button">نسخ النداء</button></div>
       </div>
       <div class="steps">
         <div class="step"><b>1. اكتب النداء</b>أدخل فصيلة الدم ومكان التبرع ورقم التواصل.</div>
@@ -90,7 +90,7 @@
       try{await navigator.clipboard.writeText(currentMessage);document.getElementById('copyBtn').textContent='تم النسخ ✓';}
       catch(e){const t=document.createElement('textarea');t.value=currentMessage;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();document.getElementById('copyBtn').textContent='تم النسخ ✓';}
     });
-    form.addEventListener('reset',()=>{result.classList.remove('show');currentMessage='';});
+    form.addEventListener('reset',()=>{result.classList.remove('show');currentMessage='';document.getElementById('callBtn').href='#';document.getElementById('copyBtn').textContent='نسخ النداء';});
     if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
   </script>
 </body>
