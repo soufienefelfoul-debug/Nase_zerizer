@@ -53,7 +53,7 @@ input,select,textarea{font:inherit;width:100%;border:1px solid #d8dce3;border-ra
 <div class="field full actions"><button class="primary" type="submit">إنشاء النداء</button><button class="secondary" type="reset">مسح الحقول</button></div></form>
 <div id="requestResult" class="result hidden"><p id="message"></p><div class="actions"><button id="shareBtn" class="primary" type="button">مشاركة عبر واتساب</button><a id="callBtn" class="secondary" href="#" style="padding:10px 14px;border-radius:10px;text-decoration:none">اتصال بصاحب الطلب</a><button id="copyBtn" class="secondary" type="button">نسخ النداء</button></div></div>
 </section>
-</main><footer>ناس زريزر — مبادرة للتضامن والتكافل. إجراءات التبرع والتحقق من الأهلية والتوافق تتم حصراً عبر الطاقم الصحي المختص.</footer>
+</main><footer>ناس زريزر — مبادرة للتضامن والتكافل. إجراءات التبرع والتحقق من الأهلية والتوافق تتم حصراً عبر الطاقم الصحي المختص.<br><strong>تطوير: حمزة سعدو وسفيان فلفول</strong></footer>
 <script>
 const $=id=>document.getElementById(id);
 document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));["register","directory","request"].forEach(id=>$(id).classList.toggle("hidden",id!==b.dataset.tab));if(b.dataset.tab==="directory")loadDonors();}));
