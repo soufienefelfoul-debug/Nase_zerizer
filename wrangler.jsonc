@@ -11,8 +11,8 @@
   "d1_databases": [
     {
       "binding": "DB",
-      "database_name": "nase-zerizer-db",
-      "database_id": "REPLACE_WITH_D1_DATABASE_ID"
+      "database_name": "nase_zerizer",
+      "database_id": "acb390e2-cc1f-4fd6-b37e-e13ea6965011"
     }
   ]
 }
