@@ -1,5 +1,5 @@
-const json = (data, status = 200) => new Response(JSON.stringify(data), {
-  status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" }
+const json = (data, status = 200, extra = {}) => new Response(JSON.stringify(data), {
+  status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", ...extra }
 });
 const clean = (v, max = 120) => String(v ?? "").trim().slice(0, max);
 const validPhone = v => /^[0-9+()\-\s]{9,18}$/.test(v);
@@ -9,10 +9,88 @@ async function hashToken(token) {
   const digest = await crypto.subtle.digest("SHA-256", bytes);
   return [...new Uint8Array(digest)].map(x => x.toString(16).padStart(2,"0")).join("");
 }
+function b64url(bytes) {
+  let binary = "";
+  for (const b of bytes) binary += String.fromCharCode(b);
+  return btoa(binary).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+}
+function unb64url(value) {
+  const s = value.replace(/-/g,"+").replace(/_/g,"/");
+  const binary = atob(s + "=".repeat((4 - s.length % 4) % 4));
+  return Uint8Array.from(binary, c => c.charCodeAt(0));
+}
+async function adminKey(env) {
+  if (!env.ADMIN_PASSWORD || String(env.ADMIN_PASSWORD).length < 12) return null;
+  return crypto.subtle.importKey("raw", new TextEncoder().encode(env.ADMIN_PASSWORD), {name:"HMAC",hash:"SHA-256"}, false, ["sign","verify"]);
+}
+async function makeSession(env) {
+  const key = await adminKey(env);
+  if (!key) return null;
+  const payload = new TextEncoder().encode(Date.now()+"."+crypto.randomUUID());
+  const sig = await crypto.subtle.sign("HMAC",key,payload);
+  return b64url(payload)+"."+b64url(new Uint8Array(sig));
+}
+async function validSession(request, env) {
+  const key = await adminKey(env);
+  if (!key) return false;
+  const cookie = request.headers.get("Cookie") || "";
+  const match = cookie.match(/(?:^|;\s*)nz_admin=([^;]+)/);
+  if (!match) return false;
+  try {
+    const parts = match[1].split(".");
+    if (parts.length !== 2) return false;
+    const payload = unb64url(parts[0]);
+    const data = new TextDecoder().decode(payload);
+    const issued = Number(data.split(".")[0]);
+    if (!Number.isFinite(issued) || Date.now()-issued > 8*60*60*1000 || issued > Date.now()+60000) return false;
+    return crypto.subtle.verify("HMAC",key,unb64url(parts[1]),payload);
+  } catch { return false; }
+}
+const adminCookie = token => "nz_admin="+token+"; Path=/api/admin; HttpOnly; Secure; SameSite=Strict; Max-Age=28800";
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     if (url.pathname.startsWith("/migrations/")) return new Response("Not found", { status: 404 });
+
+    if (url.pathname.startsWith("/api/admin/")) {
+      if (request.method === "POST" && url.pathname === "/api/admin/login") {
+        if (!env.ADMIN_PASSWORD) return json({error:"لم يتم إعداد كلمة مرور المسؤول في Cloudflare."},503);
+        let body;
+        try { body = await request.json(); } catch { return json({error:"بيانات الدخول غير صالحة."},400); }
+        if (clean(body.username,40) !== "zerizer" || String(body.password ?? "") !== String(env.ADMIN_PASSWORD)) {
+          return json({error:"اسم المستخدم أو كلمة المرور غير صحيحة."},401);
+        }
+        const token = await makeSession(env);
+        if (!token) return json({error:"كلمة المرور الإدارية يجب أن تكون 12 حرفاً على الأقل."},503);
+        return json({ok:true},200,{"set-cookie":adminCookie(token)});
+      }
+      if (request.method === "POST" && url.pathname === "/api/admin/logout") {
+        return json({ok:true},200,{"set-cookie":"nz_admin=; Path=/api/admin; HttpOnly; Secure; SameSite=Strict; Max-Age=0"});
+      }
+      if (!(await validSession(request,env))) return json({error:"يلزم تسجيل الدخول إلى لوحة الإدارة."},401);
+      if (request.method === "GET" && url.pathname === "/api/admin/me") return json({ok:true,username:"zerizer"});
+      if (!env.DB) return json({error:"قاعدة البيانات غير متاحة."},503);
+      if (request.method === "GET" && url.pathname === "/api/admin/donors") {
+        const result = await env.DB.prepare("SELECT id,name,phone,blood,city,available,created_at FROM donors WHERE consent=1 ORDER BY created_at DESC LIMIT 500").all();
+        return json({donors:result.results || []});
+      }
+      const adminDonor = url.pathname.match(/^\/api\/admin\/donors\/([0-9a-f-]{36})$/i);
+      if (adminDonor && request.method === "PATCH") {
+        let body;
+        try { body = await request.json(); } catch { return json({error:"طلب غير صالح."},400); }
+        if (typeof body.available !== "boolean") return json({error:"حالة التوفر غير صالحة."},400);
+        const result = await env.DB.prepare("UPDATE donors SET available=? WHERE id=? AND consent=1").bind(body.available?1:0,adminDonor[1]).run();
+        if (!result.meta?.changes) return json({error:"المتبرع غير موجود."},404);
+        return json({ok:true});
+      }
+      if (adminDonor && request.method === "DELETE") {
+        const result = await env.DB.prepare("DELETE FROM donors WHERE id=?").bind(adminDonor[1]).run();
+        if (!result.meta?.changes) return json({error:"المتبرع غير موجود."},404);
+        return json({ok:true});
+      }
+      return json({error:"المسار غير موجود."},404);
+    }
+
     if (!url.pathname.startsWith("/api/")) return env.ASSETS.fetch(request);
     if (!env.DB) return json({ error: "قاعدة البيانات غير مربوطة بعد." }, 503);
     if (request.method === "GET" && url.pathname === "/api/donors") {
