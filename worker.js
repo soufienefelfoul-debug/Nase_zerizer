@@ -47,15 +47,13 @@ export default {
       let body;
       try { body = await request.json(); } catch { return json({ error: "يرجى إدخال معلومات طالب التبرع." }, 400); }
       const requesterName = clean(body.requester_name, 80);
-      const requesterPhone = clean(body.requester_phone, 18);
-      const reason = clean(body.reason, 300);
-      if (requesterName.length < 2 || !validPhone(requesterPhone) || reason.length < 10) {
-        return json({ error: "أدخل اسمك ورقم هاتف صحيحاً وسبب التواصل (10 أحرف على الأقل)." }, 400);
+      const hospitalAddress = clean(body.hospital_address, 160);
+      const bloodType = clean(body.blood_type, 3);
+      if (requesterName.length < 2 || hospitalAddress.length < 3 || !bloodTypes.has(bloodType)) {
+        return json({ error: "أدخل الاسم واللقب وعنوان المستشفى وزمرة الدم المطلوبة." }, 400);
       }
       const row = await env.DB.prepare("SELECT phone FROM donors WHERE id = ? AND consent = 1").bind(contact[1]).first();
       if (!row) return json({ error: "المتبرع غير موجود أو ألغى تسجيله." }, 404);
-      await env.DB.prepare("INSERT INTO contact_requests (id, donor_id, requester_name, requester_phone, reason, created_at) VALUES (?, ?, ?, ?, ?, ?)")
-        .bind(crypto.randomUUID(), contact[1], requesterName, requesterPhone, reason, new Date().toISOString()).run();
       return json({ phone: row.phone });
     }
     const remove = url.pathname.match(/^\/api\/donors\/([0-9a-f-]{36})$/i);
