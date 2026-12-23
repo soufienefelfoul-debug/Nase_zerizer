@@ -47,10 +47,11 @@ export default {
       let body;
       try { body = await request.json(); } catch { return json({ error: "يرجى إدخال معلومات طالب التبرع." }, 400); }
       const requesterName = clean(body.requester_name, 80);
+      const requesterPhone = clean(body.requester_phone, 18);
       const hospitalAddress = clean(body.hospital_address, 160);
       const bloodType = clean(body.blood_type, 3);
-      if (requesterName.length < 2 || hospitalAddress.length < 3 || !bloodTypes.has(bloodType)) {
-        return json({ error: "أدخل الاسم واللقب وعنوان المستشفى وزمرة الدم المطلوبة." }, 400);
+      if (requesterName.length < 2 || !validPhone(requesterPhone) || hospitalAddress.length < 3 || !bloodTypes.has(bloodType)) {
+        return json({ error: "أدخل الاسم واللقب ورقم هاتف صحيحاً وعنوان المستشفى وزمرة الدم المطلوبة." }, 400);
       }
       const row = await env.DB.prepare("SELECT phone FROM donors WHERE id = ? AND consent = 1").bind(contact[1]).first();
       if (!row) return json({ error: "المتبرع غير موجود أو ألغى تسجيله." }, 404);
