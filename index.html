@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#a71930">
+  <meta name="description" content="ناس زريزر - منصة بسيطة لنداءات التبرع بالدم والتواصل المباشر بين طالب الدم والمتبرع.">
+  <title>ناس زريزر | التبرع بالدم</title>
+  <style>
+    :root{--red:#a71930;--red2:#7e1024;--ink:#20232b;--muted:#687080;--bg:#f5f6f8;--line:#e5e7eb;--white:#fff;--green:#16845b}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.7}
+    .top{background:linear-gradient(135deg,var(--red2),var(--red));color:white;padding:34px 18px 58px;text-align:center}
+    .brand{font-size:14px;letter-spacing:.4px;opacity:.9}.top h1{font-size:clamp(28px,5vw,42px);margin:8px 0}.top p{max-width:650px;margin:0 auto;color:#ffe9ed}
+    main{width:min(920px,calc(100% - 28px));margin:-30px auto 48px;position:relative}
+    .panel{background:white;border:1px solid var(--line);border-radius:18px;padding:clamp(18px,4vw,32px);box-shadow:0 12px 35px #20232b12}
+    .intro{display:flex;gap:14px;align-items:center;margin-bottom:22px}.drop{width:52px;height:52px;border-radius:16px;background:#fff0f2;color:var(--red);display:grid;place-items:center;font-size:28px;flex:none}
+    h2{font-size:23px;margin:0 0 4px}.sub{color:var(--muted);font-size:14px;margin:0}
+    .notice{background:#fff7e8;border:1px solid #f5dfb6;color:#75521c;border-radius:12px;padding:12px 14px;font-size:13px;margin:18px 0}
+    form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.field{display:flex;flex-direction:column;gap:6px}.full{grid-column:1/-1}label{font-size:14px;font-weight:650}input,select,textarea{font:inherit;width:100%;border:1px solid #d8dce3;border-radius:10px;padding:11px 12px;background:#fff;color:var(--ink);outline:none}input:focus,select:focus,textarea:focus{border-color:var(--red);box-shadow:0 0 0 3px #a7193015}textarea{min-height:88px;resize:vertical}.hint{font-size:12px;color:var(--muted)}
+    button{font:inherit;border:0;border-radius:11px;padding:12px 18px;cursor:pointer;font-weight:700}.primary{background:var(--red);color:white}.primary:hover{background:var(--red2)}.secondary{background:#f0f1f4;color:var(--ink)}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}.result{display:none;margin-top:22px;border:1px solid #b9e3d2;background:#f1fbf6;border-radius:14px;padding:18px}.result.show{display:block}.result h3{margin:0 0 8px;color:#116544}.result p{margin:6px 0;white-space:pre-wrap}.result .actions{margin-top:14px}
+    .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}.step{background:#fafafa;border:1px solid var(--line);border-radius:12px;padding:14px;font-size:13px}.step b{display:block;color:var(--red);font-size:15px;margin-bottom:4px}
+    footer{text-align:center;color:var(--muted);font-size:12px;padding:0 15px 28px}
+    @media(max-width:620px){form{grid-template-columns:1fr}.full{grid-column:auto}.steps{grid-template-columns:1fr}.top{padding-bottom:52px}.actions button{flex:1}}
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="brand">مبادرة تضامنية لأبناء المنطقة</div>
+    <h1>ناس زريزر ❤️</h1>
+    <p>قطرة دم قد تنقذ حياة. أنشئ نداء التبرع وشاركه، ليتواصل معك المتبرع مباشرة دون وسيط.</p>
+  </header>
+  <main>
+    <section class="panel">
+      <div class="intro"><div class="drop">🩸</div><div><h2>إنشاء نداء للتبرع بالدم</h2><p class="sub">املأ المعلومات الضرورية، ثم شارك النداء عبر واتساب.</p></div></div>
+      <div class="notice">تنبيه: هذا الإصدار لا يخزن البيانات ولا يحتوي على قاعدة بيانات. لا تُدخل معلومات طبية حساسة؛ يكفي تحديد فصيلة الدم ومكان التبرع ورقم اتصال للتنسيق.</div>
+      <form id="requestForm">
+        <div class="field"><label for="blood">فصيلة الدم المطلوبة *</label><select id="blood" required><option value="">اختر الفصيلة</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select></div>
+        <div class="field"><label for="urgency">درجة الاستعجال *</label><select id="urgency" required><option value="">اختر</option><option>عاجل جداً</option><option>عاجل</option><option>عادي</option></select></div>
+        <div class="field"><label for="city">البلدية / المنطقة *</label><input id="city" required placeholder="مثال: زريزر - الحماوية"></div>
+        <div class="field"><label for="place">المستشفى أو مكان التبرع *</label><input id="place" required placeholder="اسم المؤسسة ومكانها"></div>
+        <div class="field"><label for="contactName">اسم الشخص للتواصل</label><input id="contactName" placeholder="الاسم (اختياري)"></div>
+        <div class="field"><label for="phone">رقم هاتف للتواصل *</label><input id="phone" required inputmode="tel" placeholder="05 أو 06 أو 07xxxxxxxx" pattern="[0-9 +()-]{9,18}"><span class="hint">سيظهر الرقم في النداء حتى يتصل بك المتبرع مباشرة.</span></div>
+        <div class="field full"><label for="details">معلومات إضافية</label><textarea id="details" placeholder="موعد التبرع أو تفاصيل ضرورية مختصرة (اختياري)"></textarea></div>
+        <div class="field full actions"><button class="primary" type="submit">إنشاء النداء ومشاركته</button><button class="secondary" type="reset">مسح الحقول</button></div>
+      </form>
+      <div id="result" class="result" aria-live="polite">
+        <h3>تم تجهيز نداء التبرع</h3><p id="message"></p>
+        <div class="actions"><button class="primary" id="shareBtn" type="button">مشاركة عبر واتساب</button><button class="secondary" id="copyBtn" type="button">نسخ النداء</button></div>
+      </div>
+      <div class="steps">
+        <div class="step"><b>1. اكتب النداء</b>أدخل فصيلة الدم ومكان التبرع ورقم التواصل.</div>
+        <div class="step"><b>2. شاركه</b>انشره في مجموعاتك أو أرسله للأشخاص المعنيين.</div>
+        <div class="step"><b>3. تواصل مباشر</b>يتصل المتبرع بصاحب الطلب دون تدخل إدارة التطبيق.</div>
+      </div>
+    </section>
+  </main>
+  <footer>ناس زريزر — مبادرة للتضامن والتكافل. عند الحالات الطبية الطارئة، تواصل فوراً مع المؤسسة الصحية أو مصالح الاستعجالات.</footer>
+  <script>
+    const form=document.getElementById('requestForm');
+    const result=document.getElementById('result');
+    const messageEl=document.getElementById('message');
+    let currentMessage='';
+    form.addEventListener('submit',function(e){
+      e.preventDefault();
+      if(!form.reportValidity()) return;
+      const v=id=>document.getElementById(id).value.trim();
+      const lines=[
+        '🩸 نداء للتبرع بالدم — ناس زريزر',
+        'فصيلة الدم المطلوبة: '+v('blood'),
+        'درجة الاستعجال: '+v('urgency'),
+        'المنطقة: '+v('city'),
+        'مكان التبرع: '+v('place'),
+        v('contactName')?'اسم التواصل: '+v('contactName)':null,
+        'للتواصل المباشر: '+v('phone'),
+        v('details')?'معلومات إضافية: '+v('details):null,
+        '',
+        'يرجى مشاركة النداء مع من يستطيع المساعدة. بارك الله فيكم.'
+      ].filter(Boolean);
+      currentMessage=lines.join('\n');
+      messageEl.textContent=currentMessage;
+      result.classList.add('show');
+      result.scrollIntoView({behavior:'smooth',block:'nearest'});
+    });
+    document.getElementById('shareBtn').addEventListener('click',()=>{if(currentMessage)window.open('https://wa.me/?text='+encodeURIComponent(currentMessage),'_blank','noopener');});
+    document.getElementById('copyBtn').addEventListener('click',async()=>{
+      if(!currentMessage)return;
+      try{await navigator.clipboard.writeText(currentMessage);document.getElementById('copyBtn').textContent='تم النسخ ✓';}
+      catch(e){const t=document.createElement('textarea');t.value=currentMessage;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();document.getElementById('copyBtn').textContent='تم النسخ ✓';}
+    });
+    form.addEventListener('reset',()=>{result.classList.remove('show');currentMessage='';});
+  </script>
+</body>
+</html>
