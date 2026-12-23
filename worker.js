@@ -91,6 +91,17 @@ export default {
       return json({error:"المسار غير موجود."},404);
     }
 
+    if (url.pathname === "/sitemap.xml") {
+      const xml = '<?xml version="1.0" encoding="UTF-8"?>\n' +
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+        '  <url><loc>https://nase-zerizer.soufienefelfoul.workers.dev/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>\n' +
+        '</urlset>';
+      return new Response(xml, { headers: { "content-type": "application/xml; charset=utf-8", "cache-control": "public, max-age=3600" } });
+    }
+    if (url.pathname === "/robots.txt") {
+      const robots = "User-agent: *\\nAllow: /\\nDisallow: /admin.html\\nDisallow: /api/\\nSitemap: https://nase-zerizer.soufienefelfoul.workers.dev/sitemap.xml\\n";
+      return new Response(robots, { headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "public, max-age=3600" } });
+    }
     if (!url.pathname.startsWith("/api/")) return env.ASSETS.fetch(request);
     if (!env.DB) return json({ error: "قاعدة البيانات غير مربوطة بعد." }, 503);
     if (request.method === "GET" && url.pathname === "/api/donors") {
