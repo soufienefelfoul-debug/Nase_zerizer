@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#7e1024"><title>لوحة إدارة ناس زريزر</title>
+<style>
+:root{--red:#a71930;--dark:#7e1024;--ink:#20232b;--muted:#687080;--bg:#f5f6f8;--line:#e5e7eb}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,Tahoma,Arial,sans-serif;line-height:1.65}
+header{background:linear-gradient(135deg,var(--dark),var(--red));color:white;padding:25px 16px;text-align:center}h1{margin:0;font-size:27px}
+main{width:min(1000px,calc(100% - 24px));margin:20px auto}.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:15px;box-shadow:0 8px 24px #20232b0b}
+form{display:grid;gap:12px;max-width:420px;margin:auto}.field{display:grid;gap:5px}label{font-weight:650}input{font:inherit;padding:11px;border:1px solid #d8dce3;border-radius:10px}
+button{font:inherit;border:0;border-radius:10px;padding:10px 14px;cursor:pointer;font-weight:700}.primary{background:var(--red);color:white}.secondary{background:#eef0f3;color:var(--ink)}.danger{background:#fff0f1;color:#a71930}.hidden{display:none!important}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.muted{color:var(--muted);font-size:13px}.stats{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}.stat{background:#f7f8fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.filters{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.filters input,.filters select{font:inherit;width:100%;padding:9px;border:1px solid #d8dce3;border-radius:9px}
+table{width:100%;border-collapse:collapse}th,td{text-align:right;padding:10px;border-bottom:1px solid var(--line);vertical-align:middle}th{background:#fafafa}.actions{display:flex;gap:6px;flex-wrap:wrap}.status{font-size:12px;color:#147b55}.empty{padding:20px;text-align:center;color:var(--muted)}
+@media(max-width:700px){.table-wrap{overflow-x:auto}table{min-width:720px}.filters{grid-template-columns:1fr}}
+</style></head>
+<body>
+<header><h1>لوحة إدارة ناس زريزر</h1><div>إدارة قائمة المتبرعين — دخول خاص</div></header>
+<main>
+<section id="loginPanel" class="panel"><h2>تسجيل دخول المسؤول</h2><p class="muted">هذه الصفحة مخصصة للمسؤول فقط.</p>
+<form id="loginForm"><div class="field"><label for="username">اسم المستخدم</label><input id="username" value="zerizer" autocomplete="username" required></div><div class="field"><label for="password">كلمة المرور</label><input id="password" type="password" autocomplete="current-password" required></div><button class="primary" type="submit">دخول</button><p id="loginError" class="muted" role="alert"></p></form></section>
+<section id="dashboard" class="panel hidden"><div class="top"><div><h2>إدارة المتبرعين</h2><p class="muted">الأرقام الشخصية لا تظهر إلا داخل لوحة الإدارة بعد تسجيل الدخول.</p></div><button id="logout" class="secondary">تسجيل الخروج</button></div>
+<div class="stats"><div class="stat">إجمالي المتبرعين: <strong id="total">0</strong></div><div class="stat">المتاحون: <strong id="available">0</strong></div></div>
+<div class="filters"><input id="search" placeholder="بحث بالاسم أو الهاتف أو المنطقة"><select id="blood"><option value="">كل الفصائل</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select></div>
+<div class="top"><span id="status" class="muted"></span><button id="refresh" class="secondary">تحديث</button></div>
+<div class="table-wrap"><table><thead><tr><th>الاسم واللقب</th><th>الهاتف</th><th>الفصيلة</th><th>المنطقة</th><th>الحالة</th><th>الإجراءات</th></tr></thead><tbody id="rows"><tr><td colspan="6" class="empty">جارٍ التحميل…</td></tr></tbody></table></div>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);let donors=[];
+async function api(path,options={}){const r=await fetch("/api/admin"+path,{...options,headers:{"content-type":"application/json",...(options.headers||{})},credentials:"same-origin"});const data=await r.json().catch(()=>({error:"استجابة غير مفهومة"}));if(!r.ok)throw new Error(data.error||"حدث خطأ");return data;}
+function showDashboard(){ $("loginPanel").classList.add("hidden");$("dashboard").classList.remove("hidden");load(); }
+async function check(){try{await api("/me");showDashboard();}catch{$("dashboard").classList.add("hidden");$("loginPanel").classList.remove("hidden");}}
+$("loginForm").addEventListener("submit",async e=>{e.preventDefault();$("loginError").textContent="";const b=e.currentTarget.querySelector("button");b.disabled=true;try{await api("/login",{method:"POST",body:JSON.stringify({username:$("username").value.trim(),password:$("password").value})});$("password").value="";showDashboard();}catch(err){$("loginError").textContent=err.message;}finally{b.disabled=false;}});
+$("logout").addEventListener("click",async()=>{try{await api("/logout",{method:"POST",body:"{}"});}finally{$("dashboard").classList.add("hidden");$("loginPanel").classList.remove("hidden");}});
+async function load(){ $("status").textContent="جارٍ تحميل البيانات…";try{const d=await api("/donors");donors=d.donors||[];render();$("status").textContent="تم تحديث البيانات";}catch(err){$("status").textContent=err.message;if(/الدخول|الجلسة/.test(err.message))check();}}
+function render(){const q=$("search").value.trim().toLowerCase(),blood=$("blood").value;const list=donors.filter(d=>(!blood||d.blood===blood)&&[d.name,d.phone,d.city].some(v=>String(v||"").toLowerCase().includes(q)));$("total").textContent=donors.length;$("available").textContent=donors.filter(d=>d.available).length;const body=$("rows");body.innerHTML="";if(!list.length){body.innerHTML='<tr><td colspan="6" class="empty">لا توجد نتائج.</td></tr>';return;}for(const d of list){const tr=document.createElement("tr");for(const value of [d.name,d.phone,d.blood,d.city]){const td=document.createElement("td");td.textContent=value;tr.append(td);}const st=document.createElement("td");st.textContent=d.available?"متاح":"غير متاح";st.className=d.available?"status":"muted";tr.append(st);const actions=document.createElement("td"),wrap=document.createElement("div");wrap.className="actions";const toggle=document.createElement("button");toggle.className="secondary";toggle.textContent=d.available?"تعطيل التوفر":"تفعيل التوفر";toggle.addEventListener("click",()=>change(d.id,{available:!d.available}));const del=document.createElement("button");del.className="danger";del.textContent="حذف";del.addEventListener("click",()=>remove(d));wrap.append(toggle,del);actions.append(wrap);tr.append(actions);body.append(tr);}}
+async function change(id,payload){try{await api("/donors/"+id,{method:"PATCH",body:JSON.stringify(payload)});await load();}catch(e){alert(e.message);}}
+async function remove(d){if(!confirm("تأكيد حذف تسجيل "+d.name+" نهائياً؟"))return;try{await api("/donors/"+d.id,{method:"DELETE",body:"{}"});await load();}catch(e){alert(e.message);}}
+$("refresh").addEventListener("click",load);$("search").addEventListener("input",render);$("blood").addEventListener("change",render);check();
+</script></body></html>
