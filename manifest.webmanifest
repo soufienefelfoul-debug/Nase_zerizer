@@ -1,0 +1,13 @@
+{
+  "name": "ناس زريزر - التبرع بالدم",
+  "short_name": "ناس زريزر",
+  "description": "إنشاء ومشاركة نداءات التبرع بالدم والتواصل المباشر",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f5f6f8",
+  "theme_color": "#a71930",
+  "icons": []
+}
