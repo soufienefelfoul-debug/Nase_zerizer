@@ -12,6 +12,7 @@ async function hashToken(token) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.pathname.startsWith("/migrations/")) return new Response("Not found", { status: 404 });
     if (!url.pathname.startsWith("/api/")) return env.ASSETS.fetch(request);
     if (!env.DB) return json({ error: "قاعدة البيانات غير مربوطة بعد." }, 503);
     if (request.method === "GET" && url.pathname === "/api/donors") {
