@@ -99,7 +99,7 @@ export default {
       return new Response(xml, { headers: { "content-type": "application/xml; charset=utf-8", "cache-control": "public, max-age=3600" } });
     }
     if (url.pathname === "/robots.txt") {
-      const robots = "User-agent: *\\nAllow: /\\nDisallow: /admin.html\\nDisallow: /api/\\nSitemap: https://nase-zerizer.soufienefelfoul.workers.dev/sitemap.xml\\n";
+      const robots = "User-agent: *\nAllow: /\nDisallow: /admin.html\nDisallow: /api/\nSitemap: https://nase-zerizer.soufienefelfoul.workers.dev/sitemap.xml\n";
       return new Response(robots, { headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "public, max-age=3600" } });
     }
     if (!url.pathname.startsWith("/api/")) return env.ASSETS.fetch(request);
